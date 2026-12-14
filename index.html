@@ -3,138 +3,221 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riad Meknes – Next 5 posts for your approval</title>
+<title>Riad Meknes post approvals</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f0ece4; --card:#fffdf8; --ink:#1b2e23; --mute:#5d6b61; --line:#ddd5c6;
-  --forest:#1b2e23; --gold:#d1be8a; --cream:#f0ece4; --red:#8a2b2b;
-  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+/* BEGIN original styles.css (word for word) */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f0ece4, #101a14);
+  --card: light-dark(#fffdf8, #18261d);
+  --ink: light-dark(#1b2e23, #ece7dc);
+  --mute: light-dark(#5d6b61, #a9b3aa);
+  --line: light-dark(#ddd5c6, #2b3d31);
+  --forest: #1b2e23;
+  --gold: #d1be8a;
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
-h1,h2{font-family:var(--serif);font-weight:500;margin:0}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
-/* Header */
-.hero{background:var(--forest);color:var(--cream);text-align:center;padding:40px 20px 44px}
-.hero .logo{display:block;width:min(300px,70vw);height:auto;margin:0 auto 22px}
-.hero h1{font-size:clamp(34px,7vw,52px);line-height:1.1;color:var(--cream);letter-spacing:.01em}
-.hero .sub{margin:14px auto 0;max-width:560px;color:#cfd6cf;font-size:15px;font-weight:400}
-
-.wrap{max-width:640px;margin:0 auto;padding:0 16px 64px}
-
-/* Rules */
-.rules{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:-22px 0 28px;padding:18px 22px;box-shadow:0 6px 24px rgba(27,46,35,.06)}
-.rules ul{list-style:none;margin:0;padding:0}
-.rules li{position:relative;padding:7px 0 7px 20px;font-size:14.5px;color:var(--ink)}
-.rules li::before{content:"";position:absolute;left:0;top:16px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
-.rules li+li{border-top:1px solid var(--line)}
-
-/* Post card */
-.post{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:28px;box-shadow:0 4px 18px rgba(27,46,35,.05)}
-.media{position:relative;background:#16241c}
-.media-note{margin:0;padding:9px 20px;font-size:13px;color:var(--gold);font-style:italic;text-align:center}
-
-/* Carousel */
-.carousel{position:relative;outline:none}
-.carousel:focus-visible{box-shadow:inset 0 0 0 3px var(--gold)}
-.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.strip::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;aspect-ratio:4/5;background:#16241c}
-.slide img{display:block;width:100%;height:100%;object-fit:cover}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,253,248,.88);color:var(--forest);font-size:30px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 4px;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:background .15s}
-.nav:hover{background:#fff}
-.nav.prev{left:12px}
-.nav.next{right:12px}
-.count{position:absolute;right:12px;bottom:12px;background:rgba(27,46,35,.78);color:var(--cream);font-size:12.5px;font-weight:500;padding:3px 11px;border-radius:999px;letter-spacing:.04em}
-
-/* Video */
-.video{display:flex;justify-content:center;background:#16241c}
-.video video{display:block;width:100%;max-width:420px;aspect-ratio:9/16;object-fit:contain;background:#000}
-
-/* Post info */
-.info{padding:18px 20px 22px}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
-.chip{display:inline-block;background:var(--forest);color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
-.date{font-size:13.5px;color:var(--mute);font-weight:500}
-.post h2{font-size:30px;line-height:1.15;color:var(--ink);font-weight:600}
-.what{margin:6px 0 14px;color:var(--mute);font-size:14.5px}
-
-details.caption{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-details.caption summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:14px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center}
-details.caption summary::-webkit-details-marker{display:none}
-details.caption summary::after{content:"⌄";color:var(--mute);font-size:18px;transition:transform .2s}
-details.caption[open] summary::after{transform:rotate(180deg)}
-.caption-body{padding:0 16px 14px}
-.caption-text{margin:0 0 12px;white-space:pre-wrap;font-family:var(--sans);font-size:14px;line-height:1.6;color:var(--ink);word-break:break-word}
-.copy{border:1px solid var(--forest);background:transparent;color:var(--forest);border-radius:999px;padding:7px 16px;font:500 13px var(--sans);cursor:pointer}
-.copy:hover{background:var(--forest);color:var(--cream)}
-
-/* Approval */
-.approval{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
-.approval label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px;font-weight:500}
-.approval textarea{display:block;width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:400 14.5px var(--sans);padding:10px 12px}
-.approval textarea:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(27,46,35,.08)}
-.btns{display:flex;gap:12px;margin-top:14px}
-.btn{flex:1 1 0;min-height:58px;border-radius:14px;font:600 18px var(--sans);letter-spacing:.02em;cursor:pointer;transition:opacity .15s, transform .05s, box-shadow .15s}
-.btn:active{transform:scale(.985)}
-.btn.approve{background:var(--forest);color:var(--cream);border:2px solid var(--forest)}
-.btn.reject{background:#fff;color:var(--red);border:2px solid var(--red)}
-.btn.chosen{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--gold)}
-.btn.approve.chosen::after{content:" ✓"}
-.btn.reject.chosen::after{content:" ✕"}
-.status{min-height:22px;margin:12px 0 0;font-size:14px;font-weight:500;color:var(--forest);text-align:center}
-.status.err{color:var(--red)}
-.status .t{color:var(--mute);font-weight:400}
-
-footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 0 0;font-family:var(--serif);font-size:18px}
-
-@media (max-width:420px){
-  .hero{padding:30px 16px 40px}
-  .info{padding:16px 16px 20px}
-  .nav{width:42px;height:42px;font-size:26px}
-  .btn{font-size:17px;min-height:54px}
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 Inter, system-ui, sans-serif;
+  overflow-x: clip;
 }
-@media (prefers-reduced-motion:reduce){.strip{scroll-behavior:auto}}
+h1, h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0;
+}
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+button {
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  border-radius: 10px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 100ms cubic-bezier(0.23, 1, 0.32, 1), filter 100ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+button:active { transform: scale(0.97); filter: brightness(0.9); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+header { background: var(--forest); color: #f0ece4; padding: 28px 0 30px; }
+header .wrap { display: grid; gap: 18px; }
+header img { width: 210px; height: auto; }
+header h1 { font-size: clamp(34px, 6vw, 50px); color: #f0ece4; }
+header p { margin: 0; color: #cfd6cf; max-width: 62ch; }
+
+.rules { border-bottom: 1px solid var(--line); background: var(--card); }
+.rules ul {
+  list-style: none;
+  margin: 0;
+  padding: 16px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px 24px;
+  font-size: 15px;
+  color: var(--mute);
+}
+.rules b { color: var(--ink); font-weight: 600; }
+
+main { padding: 28px 0 60px; }
+.post {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 28px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 26px;
+}
+.post:not(:has(.prev)) { grid-template-columns: minmax(0, 1fr); }
+.prev { position: relative; }
+.prev video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  background: #0d1611;
+  display: block;
+  object-fit: cover;
+}
+.car {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  border-radius: 14px;
+  scrollbar-width: none;
+}
+.car::-webkit-scrollbar { display: none; }
+.car img {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.nav button { background: transparent; border-color: var(--line); color: var(--ink); padding: 0 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; color: var(--mute); }
+.chip { background: var(--forest); color: var(--gold); border-radius: 20px; padding: 3px 12px; font-weight: 600; font-size: 13px; }
+.post h2 { font-size: clamp(30px, 4vw, 40px); margin: 10px 0 6px; }
+.what { margin: 0 0 14px; color: var(--mute); }
+details { border-top: 1px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+summary:active { filter: brightness(0.9); }
+pre {
+  white-space: pre-wrap;
+  font: 15px/1.6 Inter, system-ui, sans-serif;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 10px 0 8px;
+}
+.copy { background: transparent; border-color: var(--line); color: var(--ink); }
+
+@media (max-width: 760px) {
+  .post { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 18px; }
+  .prev { max-width: 340px; margin: 0 auto; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  button:active { transform: none; }
+}
+
+/* END original styles.css */
+</style>
+<style>
+/* Approval additions only: every selector is scoped to .ap- classes */
+.ap-name { border-bottom: 1px solid var(--line); background: var(--bg); }
+.ap-name .wrap { padding-top: 20px; padding-bottom: 20px; }
+.ap-name-box { max-width: 420px; }
+.ap-label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+.ap-input, .ap-textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.ap-input { min-height: 48px; }
+.ap-textarea { min-height: 84px; resize: vertical; }
+.ap-input:focus-visible, .ap-textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ap-input.ap-invalid { border-color: #8a2b2b; }
+.ap-name-msg { min-height: 22px; margin: 6px 0 0; font-size: 14px; font-weight: 600; color: #8a2b2b; }
+
+.ap-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.ap-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.ap-btn { flex: 1 1 160px; min-height: 58px; font-size: 18px; font-weight: 600; border-radius: 12px; }
+.ap-approve { background: var(--forest); color: #f0ece4; border-color: var(--forest); }
+.ap-reject { background: transparent; color: #8a2b2b; border-color: #8a2b2b; }
+.ap-btn.ap-chosen { box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--gold); }
+.ap-status { min-height: 22px; margin: 12px 0 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.ap-status.ap-err { color: #8a2b2b; }
+.ap-status .ap-t { color: var(--mute); font-weight: 400; }
 </style>
 </head>
 <body>
-
-<header class="hero">
-  <img class="logo" src="media/logo.png" alt="Riad Meknes" width="600" height="152">
-  <h1>Next 5 posts for your approval</h1>
-  <p class="sub">15 to 23 December 2026. Watch or swipe each preview, read the caption, then tap Approve or Reject.</p>
+<header>
+  <div class="wrap">
+    <img src="media/logo.png" alt="Riad Meknes">
+    <h1>Next 5 posts for your approval</h1>
+    <p>15 to 23 December 2026. Watch or swipe each preview, then read the caption.</p>
+  </div>
 </header>
 
-<main class="wrap">
-  <section class="rules" aria-label="Rules">
+<section class="rules">
+  <div class="wrap">
     <ul>
-      <li>One change round per post. Please write all changes in one message.</li>
-      <li>48 hours to reply. No reply means the post is approved.</li>
-      <li>Fixed style: your restaurant table, gloves for staff, no text on photos.</li>
-      <li>Extra rounds after the first are a new request.</li>
+      <li><b>One change round per post.</b> Please write all changes in one message.</li>
+      <li><b>48 hours to reply.</b> No reply means the post is approved.</li>
+      <li><b>Fixed style:</b> your restaurant table, gloves for staff, no text on photos.</li>
+      <li><b>Extra rounds</b> after the first are a new request.</li>
     </ul>
-  </section>
+  </div>
+</section>
 
-  <div id="posts"></div>
+<section class="ap-name" aria-label="Your name">
+  <div class="wrap">
+    <div class="ap-name-box">
+      <label class="ap-label" for="ap-name">Your name *</label>
+      <input class="ap-input" type="text" id="ap-name" name="name" autocomplete="name" required aria-required="true" placeholder="Write your name">
+      <p class="ap-name-msg" id="ap-name-msg" role="alert" aria-live="assertive"></p>
+    </div>
+  </div>
+</section>
 
-  <footer>Riad Meknes · Marina Mall, Abu Dhabi</footer>
+<main>
+  <div class="wrap" id="list"></div>
 </main>
-
 <script>
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwOa3yskyRAJeF8BclVQeNMXOqgLsuC_5b84DHqIkUVRQxJ8NxLDXO08A3hgbeKByHzcQ/exec";
-
-const POSTS = [
+/* BEGIN original script.js (word for word) */
+const posts = [
   {
-    n: 1, date: "Mon 15 Dec, 7 pm", format: "Reel", title: "Welcome to Riad Meknes",
+    id: "p1",
+    date: "Mon 15 Dec, 7 pm",
+    fmt: "Reel",
+    title: "Welcome to Riad Meknes",
     what: "A walk through the restaurant, filmed by your team. Pinned to the top of the profile.",
-    media: { type: "carousel", note: "Preview: photos of your restaurant. The reel itself will be filmed by your team.",
-      images: ["c1","c2","c3","c4","c5","c6","b1","b2","b3","b4","b5","b6","kitchen","tanjia"] },
-    caption: `Welcome to Riad Meknes ✨
+    cap: `Welcome to Riad Meknes ✨
 Step inside a little piece of Morocco in the heart of Abu Dhabi. Warm hospitality, authentic Moroccan flavours and a table set just for you.
 
 أهلاً وسهلاً بكم في رياض مكناس ✨
@@ -146,10 +229,13 @@ Step inside a little piece of Morocco in the heart of Abu Dhabi. Warm hospitalit
 #RiadMeknes #WelcomeToRiadMeknes #MoroccanRestaurant #MoroccanCuisine #MarinaMall #AbuDhabi #AbuDhabiRestaurants #مطعم_مغربي #أبوظبي`
   },
   {
-    n: 2, date: "Wed 17 Dec, 7 pm", format: "Carousel · 6 photos", title: "Moroccan Cuisine",
+    id: "p2",
+    date: "Wed 17 Dec, 7 pm",
+    fmt: "Carousel · 6 photos",
+    title: "Moroccan Cuisine",
     what: "Six signature dishes on your own restaurant table. Names and prices from your menu, in the caption only.",
-    media: { type: "carousel", images: ["c1","c2","c3","c4","c5","c6"] },
-    caption: `Moroccan Cuisine | المطبخ المغربي 🇲🇦
+    media: { type: "car", imgs: ["c1", "c2", "c3", "c4", "c5", "c6"] },
+    cap: `Moroccan Cuisine | المطبخ المغربي 🇲🇦
 
 1. Lamb Tagine – 99 AED
 2. Beef Osso Buco Tanjia – 110 AED
@@ -166,10 +252,13 @@ Step inside a little piece of Morocco in the heart of Abu Dhabi. Warm hospitalit
 #RiadMeknes #MoroccanCuisine #Tagine #Couscous #Tanjia #Rfissa #AbuDhabiFood #MarinaMall #مطعم_مغربي #طاجين`
   },
   {
-    n: 3, date: "Fri 19 Dec, 7 pm", format: "Reel · 20 s", title: "Tanjia, served at the table",
+    id: "p3",
+    date: "Fri 19 Dec, 7 pm",
+    fmt: "Reel · 20 s",
+    title: "Tanjia, served at the table",
     what: "The waiter brings the tanjia, opens it and serves it onto the zellige plate. Gloves on, no faces.",
-    media: { type: "video", src: "tanjia" },
-    caption: `Beef Osso Buco Tanjia – 110 AED
+    media: { type: "vid", src: "tanjia" },
+    cap: `Beef Osso Buco Tanjia – 110 AED
 Slow-cooked Osso Bucco with preserved lemon, ghee and Moroccan saffron.
 
 طنجية – لحم بقر، زيت زيتون، كمون، سمن، ثوم، ليمون مخلل، زعفران مغربي.
@@ -180,10 +269,13 @@ Slow-cooked Osso Bucco with preserved lemon, ghee and Moroccan saffron.
 #RiadMeknes #Tanjia #MoroccanFood #AbuDhabiFood #MarinaMall #طنجية #مطعم_مغربي`
   },
   {
-    n: 4, date: "Sun 21 Dec, 7 pm", format: "Reel · 25 s", title: "From our kitchen",
+    id: "p4",
+    date: "Sun 21 Dec, 7 pm",
+    fmt: "Reel · 25 s",
+    title: "From our kitchen",
     what: "Real footage from your kitchen, cut fast to the beat: spices, flame, hands at work.",
-    media: { type: "video", src: "kitchen" },
-    caption: `From our kitchen to your table 🔥
+    media: { type: "vid", src: "kitchen" },
+    cap: `From our kitchen to your table 🔥
 من مطبخنا إلى مائدتكم
 
 📍 RIAD MEKNES · Marina Mall, Abu Dhabi
@@ -192,10 +284,13 @@ Slow-cooked Osso Bucco with preserved lemon, ghee and Moroccan saffron.
 #RiadMeknes #MoroccanKitchen #MoroccanFood #AbuDhabiFood #MarinaMall #مطعم_مغربي #أبوظبي`
   },
   {
-    n: 5, date: "Tue 23 Dec, 9 am", format: "Carousel · 6 photos", title: "Moroccan Breakfast",
+    id: "p5",
+    date: "Tue 23 Dec, 9 am",
+    fmt: "Carousel · 6 photos",
+    title: "Moroccan Breakfast",
     what: "Breakfast favourites on your restaurant table, posted in the morning.",
-    media: { type: "carousel", images: ["b1","b2","b3","b4","b5","b6"] },
-    caption: `Moroccan Breakfast ☀️
+    media: { type: "car", imgs: ["b1", "b2", "b3", "b4", "b5", "b6"] },
+    cap: `Moroccan Breakfast ☀️
 
 1. Moroccan Khlii Shakshuka – 69 AED
 2. Classic Shakshuka – 63 AED
@@ -213,105 +308,86 @@ Slow-cooked Osso Bucco with preserved lemon, ghee and Moroccan saffron.
   }
 ];
 
-const STORE_KEY = "riadMeknesApprovals";
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
 
-function esc(s) {
+function previewHtml(post) {
+  if (post.media.type === "vid") {
+    return `<video controls playsinline preload="metadata" poster="media/${post.media.src}.jpg" src="media/${post.media.src}.mp4"></video>`;
+  }
+  if (post.media.type === "car") {
+    const photos = post.media.imgs.map((name, index) =>
+      `<img src="media/${name}.jpg" alt="${escapeHtml(post.title)} photo ${index + 1}" loading="lazy">`
+    ).join("");
+    return `<div class="car" id="car-${post.id}" tabindex="0">${photos}</div>
+      <div class="nav">
+        <button type="button" data-car="${post.id}" data-d="-1" aria-label="Previous photo">‹</button>
+        <span id="pos-${post.id}">1 / ${post.media.imgs.length}</span>
+        <button type="button" data-car="${post.id}" data-d="1" aria-label="Next photo">›</button>
+      </div>`;
+  }
+  return "";
+}
+
+document.getElementById("list").innerHTML = posts.map((post) => `<article class="post" id="${post.id}">
+  ${post.media ? `<div class="prev">${previewHtml(post)}</div>` : ""}
+  <div>
+    <div class="meta"><span class="chip">${escapeHtml(post.fmt)}</span><span>${escapeHtml(post.date)}</span></div>
+    <h2>${escapeHtml(post.title)}</h2>
+    <p class="what">${escapeHtml(post.what)}</p>
+    <details>
+      <summary>Caption</summary>
+      <pre id="cap-${post.id}">${escapeHtml(post.cap)}</pre>
+      <button type="button" class="copy" data-copy="${post.id}">Copy caption</button>
+    </details>
+  </div>
+</article>`).join("");
+
+document.body.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.car) {
+    const strip = document.getElementById("car-" + button.dataset.car);
+    strip.scrollBy({ left: Number(button.dataset.d) * strip.clientWidth, behavior: "smooth" });
+  }
+  if (button.dataset.copy) {
+    const caption = document.getElementById("cap-" + button.dataset.copy).textContent;
+    navigator.clipboard.writeText(caption).then(() => {
+      button.textContent = "Copied";
+      setTimeout(() => { button.textContent = "Copy caption"; }, 1500);
+    }).catch(() => {});
+  }
+});
+
+for (const post of posts) {
+  if (!post.media || post.media.type !== "car") continue;
+  const strip = document.getElementById("car-" + post.id);
+  const pos = document.getElementById("pos-" + post.id);
+  strip.addEventListener("scroll", () => {
+    pos.textContent = (Math.round(strip.scrollLeft / strip.clientWidth) + 1) + " / " + post.media.imgs.length;
+  }, { passive: true });
+  strip.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") strip.scrollBy({ left: strip.clientWidth, behavior: "smooth" });
+    if (event.key === "ArrowLeft") strip.scrollBy({ left: -strip.clientWidth, behavior: "smooth" });
+  });
+}
+/* END original script.js */
+
+/* ---------- Approvals (added) ---------- */
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwOa3yskyRAJeF8BclVQeNMXOqgLsuC_5b84DHqIkUVRQxJ8NxLDXO08A3hgbeKByHzcQ/exec";
+const STORE_KEY = "riadMeknesApprovals";
+const NAME_KEY = "riadMeknesApproverName";
+
+function apEsc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-
-function mediaHtml(p) {
-  const m = p.media;
-  if (m.type === "video") {
-    return '<div class="video"><video controls playsinline preload="metadata" poster="media/' + m.src + '.jpg" src="media/' + m.src + '.mp4"></video></div>';
-  }
-  const slides = m.images.map((img, i) =>
-    '<div class="slide"><img src="media/' + img + '.jpg" alt="' + esc(p.title) + ' – photo ' + (i + 1) + '" loading="' + (i === 0 ? "eager" : "lazy") + '" draggable="false"></div>'
-  ).join("");
-  return (m.note ? '<p class="media-note">' + esc(m.note) + '</p>' : "") +
-    '<div class="carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="' + esc(p.title) + ' photos">' +
-      '<div class="strip">' + slides + '</div>' +
-      '<button type="button" class="nav prev" aria-label="Previous photo">‹</button>' +
-      '<button type="button" class="nav next" aria-label="Next photo">›</button>' +
-      '<div class="count" aria-live="polite">1 / ' + m.images.length + '</div>' +
-    '</div>';
-}
-
-function postHtml(p) {
-  return '<article class="post" id="p' + p.n + '" data-post="' + p.n + '">' +
-    '<div class="media">' + mediaHtml(p) + '</div>' +
-    '<div class="info">' +
-      '<div class="meta"><span class="chip">' + esc(p.format) + '</span><span class="date">Post ' + p.n + ' · ' + esc(p.date) + '</span></div>' +
-      '<h2>' + esc(p.title) + '</h2>' +
-      '<p class="what">' + esc(p.what) + '</p>' +
-      '<details class="caption"><summary>Caption</summary>' +
-        '<div class="caption-body"><pre class="caption-text" dir="auto">' + esc(p.caption) + '</pre>' +
-        '<button type="button" class="copy">Copy caption</button></div>' +
-      '</details>' +
-      '<div class="approval">' +
-        '<label for="reason' + p.n + '">Changes or reason</label>' +
-        '<textarea id="reason' + p.n + '" placeholder="Changes or reason (optional, write all changes in one message)"></textarea>' +
-        '<div class="btns">' +
-          '<button type="button" class="btn approve" data-choice="approve">Approve</button>' +
-          '<button type="button" class="btn reject" data-choice="reject">Reject</button>' +
-        '</div>' +
-        '<p class="status" role="status" aria-live="polite"></p>' +
-      '</div>' +
-    '</div>' +
-  '</article>';
-}
-
-document.getElementById("posts").innerHTML = POSTS.map(postHtml).join("");
-
-/* ---------- Carousels ---------- */
-document.querySelectorAll(".carousel").forEach(car => {
-  const strip = car.querySelector(".strip");
-  const count = car.querySelector(".count");
-  const total = strip.children.length;
-  const index = () => Math.max(0, Math.min(total - 1, Math.round(strip.scrollLeft / strip.clientWidth)));
-  const update = () => { count.textContent = (index() + 1) + " / " + total; };
-  const go = dir => {
-    let i = index() + dir;
-    if (i < 0) i = total - 1;
-    if (i >= total) i = 0;
-    strip.scrollTo({ left: i * strip.clientWidth, behavior: "smooth" });
-  };
-  let ticking = false;
-  strip.addEventListener("scroll", () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { update(); ticking = false; });
-  }, { passive: true });
-  window.addEventListener("resize", update);
-  car.querySelector(".prev").addEventListener("click", () => go(-1));
-  car.querySelector(".next").addEventListener("click", () => go(1));
-  car.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-    else if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
-  });
-  // Touch swipe is native (horizontal scroll-snap).
-  update();
-});
-
-/* ---------- Copy caption ---------- */
-document.querySelectorAll(".copy").forEach(btn => {
-  btn.addEventListener("click", async () => {
-    const text = btn.parentElement.querySelector(".caption-text").textContent;
-    let ok = false;
-    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select();
-        ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-      } catch (e2) { ok = false; }
-    }
-    btn.textContent = ok ? "Copied ✓" : "Copy failed";
-    setTimeout(() => { btn.textContent = "Copy caption"; }, 1800);
-  });
-});
-
-/* ---------- Approvals ---------- */
 function loadSaved() {
   try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { return {}; }
 }
@@ -324,36 +400,77 @@ function fmtTime(iso) {
     return d.toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   } catch (e) { return d.toLocaleString(); }
 }
+
+const apName = document.getElementById("ap-name");
+const apNameMsg = document.getElementById("ap-name-msg");
+try { apName.value = localStorage.getItem(NAME_KEY) || ""; } catch (e) {}
+apName.addEventListener("input", () => {
+  try { localStorage.setItem(NAME_KEY, apName.value); } catch (e) {}
+  if (apName.value.trim()) {
+    apNameMsg.textContent = "";
+    apName.classList.remove("ap-invalid");
+  }
+});
+
+// Add approval controls under each post's text column, in the original post order (1-5).
+posts.forEach((post, i) => {
+  const n = i + 1;
+  const article = document.getElementById(post.id);
+  if (!article) return;
+  article.dataset.post = String(n);
+  const col = article.lastElementChild;
+  const box = document.createElement("div");
+  box.className = "ap-box";
+  box.innerHTML =
+    '<label class="ap-label" for="ap-reason' + n + '">Changes or reason</label>' +
+    '<textarea class="ap-textarea" id="ap-reason' + n + '" placeholder="Changes or reason (optional, write all changes in one message)"></textarea>' +
+    '<div class="ap-btns">' +
+      '<button type="button" class="ap-btn ap-approve" data-choice="approve">Approve</button>' +
+      '<button type="button" class="ap-btn ap-reject" data-choice="reject">Reject</button>' +
+    '</div>' +
+    '<p class="ap-status" role="status" aria-live="polite"></p>';
+  col.appendChild(box);
+});
+
 function showChoice(card, choice, iso, saved) {
-  card.querySelectorAll(".btn").forEach(b => b.classList.toggle("chosen", b.dataset.choice === choice));
-  const st = card.querySelector(".status");
-  st.classList.remove("err");
+  card.querySelectorAll(".ap-btn").forEach(b => b.classList.toggle("ap-chosen", b.dataset.choice === choice));
+  const st = card.querySelector(".ap-status");
+  st.classList.remove("ap-err");
   st.innerHTML = (saved ? (choice === "approve" ? "Saved: Approved ✓" : "Saved: Rejected") : "Sent: " + (choice === "approve" ? "Approved" : "Rejected")) +
-    ' <span class="t">· ' + esc(fmtTime(iso)) + '</span>';
+    ' <span class="ap-t">· ' + apEsc(fmtTime(iso)) + '</span>';
 }
 function showError(card, msg) {
-  const st = card.querySelector(".status");
-  st.classList.add("err");
+  const st = card.querySelector(".ap-status");
+  st.classList.add("ap-err");
   st.textContent = msg;
 }
 
 // Restore previous choices after reload.
-const saved = loadSaved();
-document.querySelectorAll(".post").forEach(card => {
-  const s = saved[card.dataset.post];
+const savedChoices = loadSaved();
+document.querySelectorAll(".post[data-post]").forEach(card => {
+  const s = savedChoices[card.dataset.post];
   if (s && s.choice) {
     showChoice(card, s.choice, s.time, true);
-    if (s.reason) card.querySelector("textarea").value = s.reason;
+    if (s.reason) card.querySelector(".ap-textarea").value = s.reason;
   }
 });
 
-document.querySelectorAll(".post .btn").forEach(btn => {
+document.querySelectorAll(".post .ap-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     const card = btn.closest(".post");
     const post = Number(card.dataset.post);
     const choice = btn.dataset.choice;
-    const reason = card.querySelector("textarea").value;
+    const reason = card.querySelector(".ap-textarea").value;
+    const name = apName.value.trim();
 
+    if (!name) {
+      apNameMsg.textContent = "Please write your name first";
+      apName.classList.add("ap-invalid");
+      showError(card, "Not sent: please write your name first");
+      try { apName.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+      apName.focus({ preventScroll: true });
+      return;
+    }
     if (!BACKEND_URL || BACKEND_URL.indexOf("__BACKEND" + "_URL__") !== -1) {
       showError(card, "Backend not set");
       return;
@@ -366,12 +483,12 @@ document.querySelectorAll(".post .btn").forEach(btn => {
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ post: post, choice: choice, reason: reason })
+      body: JSON.stringify({ name: name, post: post, choice: choice, reason: reason })
     }).then(() => {
       const time = new Date().toISOString();
       showChoice(card, choice, time, true);
       const data = loadSaved();
-      data[post] = { choice: choice, time: time, reason: reason };
+      data[post] = { choice: choice, time: time, reason: reason, name: name };
       saveSaved(data);
     }).catch(() => {
       showError(card, "Not saved, check internet and tap again");
