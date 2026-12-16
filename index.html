@@ -229,6 +229,14 @@ summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 }
 
 /* One thin line at the very top while an answer is being sent */
+/* Sending: the tapped button keeps its text, a ring spins in place of its icon; the icon pops back when saved */
+.ap-spin { display: none; width: 20px; height: 20px; flex: none; border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ap-spin 0.7s linear infinite; }
+.ap-btn[aria-busy="true"] svg { display: none; }
+.ap-btn[aria-busy="true"] .ap-spin { display: inline-block; }
+.ap-btns:has([aria-busy="true"]) .ap-btn:not([aria-busy="true"]) { opacity: 0.45; cursor: not-allowed; }
+.ap-btn.ap-ok svg { animation: ap-pop 320ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes ap-spin { to { transform: rotate(360deg); } }
+@keyframes ap-pop { from { transform: scale(0.3); opacity: 0; } }
 .ap-bar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 10; pointer-events: none; opacity: 0; transition: opacity 200ms ease-out; overflow: hidden; }
 .ap-bar.ap-on { opacity: 1; }
 .ap-bar::before { content: ""; position: absolute; inset: 0; width: 40%; background: var(--gold); animation: ap-run 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
@@ -524,8 +532,8 @@ posts.forEach((post, i) => {
     '<label class="ap-label" for="ap-reason' + n + '">Changes or reason</label>' +
     '<textarea class="ap-textarea" id="ap-reason' + n + '" placeholder="Changes or reason (optional, write all changes in one message)"></textarea>' +
     '<div class="ap-btns">' +
-      '<button type="button" class="ap-btn ap-approve" data-choice="approve" aria-pressed="false">' + ICON_OK + 'Approve</button>' +
-      '<button type="button" class="ap-btn ap-reject" data-choice="reject" aria-pressed="false">' + ICON_NO + 'Reject</button>' +
+      '<button type="button" class="ap-btn ap-approve" data-choice="approve" aria-pressed="false">' + ICON_OK + '<span class="ap-spin" aria-hidden="true"></span>Approve</button>' +
+      '<button type="button" class="ap-btn ap-reject" data-choice="reject" aria-pressed="false">' + ICON_NO + '<span class="ap-spin" aria-hidden="true"></span>Reject</button>' +
     '</div>' +
     '<p class="ap-status" role="status" aria-live="polite"></p>';
   col.appendChild(box);
@@ -601,6 +609,7 @@ document.querySelectorAll(".post .ap-btn").forEach(btn => {
     card.dataset.busy = "1";
     showChoice(card, choice, null, "sending");
     setSending(1);
+    btn.setAttribute("aria-busy", "true");
     requestAnimationFrame(() => setTimeout(() => {
       fetch(BACKEND_URL, {
         method: "POST",
@@ -610,6 +619,8 @@ document.querySelectorAll(".post .ap-btn").forEach(btn => {
       }).then(() => {
         const time = new Date().toISOString();
         showChoice(card, choice, time, "saved");
+        btn.classList.add("ap-ok");
+        setTimeout(() => btn.classList.remove("ap-ok"), 400);
         const data = loadSaved();
         data[post] = { choice: choice, time: time, reason: reason, name: name };
         saveSaved(data);
@@ -620,6 +631,7 @@ document.querySelectorAll(".post .ap-btn").forEach(btn => {
         showError(card, "Not saved, check internet and tap again");
       }).finally(() => {
         delete card.dataset.busy;
+        btn.removeAttribute("aria-busy");
         setSending(-1);
       });
     }, 0));
