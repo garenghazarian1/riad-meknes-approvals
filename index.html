@@ -4,8 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riad Meknes post approvals</title>
+<meta name="description" content="Next 5 Instagram posts for Riad Meknes, 15 to 23 December 2026. Watch each preview, then tap Approve or Reject.">
+<meta name="theme-color" content="#1b2e23">
+<link rel="canonical" href="https://garenghazarian1.github.io/riad-meknes-approvals/">
+<link rel="icon" type="image/png" href="media/icon.png">
+<link rel="apple-touch-icon" href="media/icon.png">
+<!-- Link preview (WhatsApp, iMessage, Telegram, Facebook, X): image must be an absolute URL -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riad Meknes">
+<meta property="og:title" content="Riad Meknes: next 5 posts for your approval">
+<meta property="og:description" content="15 to 23 December 2026. Watch each preview, then tap Approve or Reject.">
+<meta property="og:url" content="https://garenghazarian1.github.io/riad-meknes-approvals/">
+<meta property="og:image" content="https://garenghazarian1.github.io/riad-meknes-approvals/media/og.jpg">
+<meta property="og:image:secure_url" content="https://garenghazarian1.github.io/riad-meknes-approvals/media/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Riad Meknes: next 5 posts for your approval, with two dishes on the restaurant table">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Riad Meknes: next 5 posts for your approval">
+<meta name="twitter:description" content="15 to 23 December 2026. Watch each preview, then tap Approve or Reject.">
+<meta name="twitter:image" content="https://garenghazarian1.github.io/riad-meknes-approvals/media/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<!-- Fonts load without blocking the first paint (text shows at once in the fallback font) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap"></noscript>
 <style>
 /* BEGIN original styles.css (word for word) */
 :root {
@@ -161,24 +186,67 @@ pre {
 .ap-input { min-height: 48px; }
 .ap-textarea { min-height: 84px; resize: vertical; }
 .ap-input:focus-visible, .ap-textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.ap-input.ap-invalid { border-color: #8a2b2b; }
-.ap-name-msg { min-height: 22px; margin: 6px 0 0; font-size: 14px; font-weight: 600; color: #8a2b2b; }
+.ap-input.ap-invalid { border-color: var(--red-ink); }
+.ap-name-msg { min-height: 22px; margin: 6px 0 0; font-size: 14px; font-weight: 600; color: var(--red-ink); }
+
+/* Speed: width/height attributes reserve space; CSS keeps the shape */
+.prev video, .car img { height: auto; }
+
+/* Buttons: six states (rest, hover, focus, press, disabled, chosen) */
+:root { --red: #8a2b2b; --red-ink: light-dark(#8a2b2b, #e8a3a3); --ok-bg: light-dark(#1b2e23, #d1be8a); --ok-ink: light-dark(#f0ece4, #1b2e23); --ok-hover: light-dark(#2a4434, #e0d1a5); }
+button { transition: transform 100ms cubic-bezier(0.23, 1, 0.32, 1), filter 100ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out; }
+button[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
+button[aria-disabled="true"]:active { transform: none; filter: none; }
+
+.nav button { min-width: 48px; font-size: 26px; line-height: 1; padding: 0 0 3px; }
+.copy { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.copy.ap-done { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bg); }
+
+summary { list-style: none; justify-content: space-between; gap: 12px; border-radius: 10px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); margin-right: 6px; }
+details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 .ap-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
 .ap-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
-.ap-btn { flex: 1 1 160px; min-height: 58px; font-size: 18px; font-weight: 600; border-radius: 12px; }
-.ap-approve { background: var(--forest); color: #f0ece4; border-color: var(--forest); }
-.ap-reject { background: transparent; color: #8a2b2b; border-color: #8a2b2b; }
-.ap-btn.ap-chosen { box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--gold); }
+.ap-btn { flex: 1 1 160px; min-height: 58px; font-size: 18px; font-weight: 600; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.ap-btn svg { width: 20px; height: 20px; flex: none; }
+.ap-approve { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bg); }
+.ap-reject { background: transparent; color: var(--red-ink); border-color: var(--red-ink); }
+.ap-approve[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--gold); }
+.ap-reject[aria-pressed="true"] { background: var(--red); color: #fff; border-color: var(--red); box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--red); }
+/* the other choice steps back to a plain outline once one is chosen (text stays readable) */
+.ap-btns:has([aria-pressed="true"]) .ap-btn[aria-pressed="false"] { background: transparent; color: var(--ink); border-color: var(--line); }
+
+@media (hover: hover) and (pointer: fine) {
+  .ap-approve:hover { background: var(--ok-hover); border-color: var(--ok-hover); }
+  .ap-reject:hover { background: light-dark(#f6e9e6, #2a1c1c); }
+  .ap-reject[aria-pressed="true"]:hover { background: #9b3434; }
+  .ap-btns:has([aria-pressed="true"]) .ap-btn[aria-pressed="false"]:hover { background: var(--bg); }
+  .nav button:not([aria-disabled="true"]):hover, .copy:not(.ap-done):hover { background: var(--bg); }
+  summary:hover { color: var(--mute); }
+}
+
+/* One thin line at the very top while an answer is being sent */
+.ap-bar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 10; pointer-events: none; opacity: 0; transition: opacity 200ms ease-out; overflow: hidden; }
+.ap-bar.ap-on { opacity: 1; }
+.ap-bar::before { content: ""; position: absolute; inset: 0; width: 40%; background: var(--gold); animation: ap-run 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes ap-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  button:active { filter: brightness(0.9); }
+  .ap-bar::before { width: 100%; animation: none; }
+}
 .ap-status { min-height: 22px; margin: 12px 0 0; font-size: 14px; font-weight: 600; color: var(--ink); }
-.ap-status.ap-err { color: #8a2b2b; }
+.ap-status.ap-err { color: var(--red-ink); }
 .ap-status .ap-t { color: var(--mute); font-weight: 400; }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <img src="media/logo.png" alt="Riad Meknes">
+    <img src="media/logo.png" alt="Riad Meknes" width="210" height="53" fetchpriority="high" decoding="async">
     <h1>Next 5 posts for your approval</h1>
     <p>15 to 23 December 2026. Watch or swipe each preview, then read the caption.</p>
   </div>
@@ -320,11 +388,11 @@ function escapeHtml(value) {
 
 function previewHtml(post) {
   if (post.media.type === "vid") {
-    return `<video controls playsinline preload="metadata" poster="media/${post.media.src}.jpg" src="media/${post.media.src}.mp4"></video>`;
+    return `<video controls playsinline preload="none" width="540" height="960" poster="media/${post.media.src}.jpg" src="media/${post.media.src}.mp4"></video>`;
   }
   if (post.media.type === "car") {
     const photos = post.media.imgs.map((name, index) =>
-      `<img src="media/${name}.jpg" alt="${escapeHtml(post.title)} photo ${index + 1}" loading="lazy">`
+      `<img src="media/${name}.jpg" alt="${escapeHtml(post.title)} photo ${index + 1}" width="720" height="900" loading="lazy" decoding="async">`
     ).join("");
     return `<div class="car" id="car-${post.id}" tabindex="0">${photos}</div>
       <div class="nav">
@@ -354,15 +422,34 @@ document.body.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button) return;
   if (button.dataset.car) {
+    if (button.getAttribute("aria-disabled") === "true") return;
     const strip = document.getElementById("car-" + button.dataset.car);
     strip.scrollBy({ left: Number(button.dataset.d) * strip.clientWidth, behavior: "smooth" });
   }
   if (button.dataset.copy) {
-    const caption = document.getElementById("cap-" + button.dataset.copy).textContent;
-    navigator.clipboard.writeText(caption).then(() => {
-      button.textContent = "Copied";
-      setTimeout(() => { button.textContent = "Copy caption"; }, 1500);
-    }).catch(() => {});
+    // Result first: the button says "Copied" at once, the copy runs right after.
+    const pre = document.getElementById("cap-" + button.dataset.copy);
+    clearTimeout(button._t);
+    button.classList.add("ap-done");
+    button.textContent = "Copied ✓";
+    button._t = setTimeout(() => { button.classList.remove("ap-done"); button.textContent = "Copy caption"; }, 1600);
+    const fallback = () => {
+      const range = document.createRange();
+      range.selectNodeContents(pre);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      if (!ok) {
+        clearTimeout(button._t);
+        button.classList.remove("ap-done");
+        button.textContent = "Text selected: press and hold to copy";
+        button._t = setTimeout(() => { button.textContent = "Copy caption"; }, 3000);
+      }
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(pre.textContent).catch(fallback);
+    else fallback();
   }
 });
 
@@ -370,9 +457,19 @@ for (const post of posts) {
   if (!post.media || post.media.type !== "car") continue;
   const strip = document.getElementById("car-" + post.id);
   const pos = document.getElementById("pos-" + post.id);
-  strip.addEventListener("scroll", () => {
-    pos.textContent = (Math.round(strip.scrollLeft / strip.clientWidth) + 1) + " / " + post.media.imgs.length;
-  }, { passive: true });
+  const total = post.media.imgs.length;
+  const prevBtn = strip.parentElement.querySelector('[data-d="-1"]');
+  const nextBtn = strip.parentElement.querySelector('[data-d="1"]');
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const i = Math.min(total, Math.max(1, Math.round(strip.scrollLeft / strip.clientWidth) + 1));
+    pos.textContent = i + " / " + total;
+    prevBtn.setAttribute("aria-disabled", String(i === 1));
+    nextBtn.setAttribute("aria-disabled", String(i === total));
+  };
+  update();
+  strip.addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
   strip.addEventListener("keydown", (event) => {
     if (event.key === "ArrowRight") strip.scrollBy({ left: strip.clientWidth, behavior: "smooth" });
     if (event.key === "ArrowLeft") strip.scrollBy({ left: -strip.clientWidth, behavior: "smooth" });
@@ -384,6 +481,8 @@ for (const post of posts) {
 const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwOa3yskyRAJeF8BclVQeNMXOqgLsuC_5b84DHqIkUVRQxJ8NxLDXO08A3hgbeKByHzcQ/exec";
 const STORE_KEY = "riadMeknesApprovals";
 const NAME_KEY = "riadMeknesApproverName";
+const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ICON_NO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
 
 function apEsc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -425,24 +524,41 @@ posts.forEach((post, i) => {
     '<label class="ap-label" for="ap-reason' + n + '">Changes or reason</label>' +
     '<textarea class="ap-textarea" id="ap-reason' + n + '" placeholder="Changes or reason (optional, write all changes in one message)"></textarea>' +
     '<div class="ap-btns">' +
-      '<button type="button" class="ap-btn ap-approve" data-choice="approve">Approve</button>' +
-      '<button type="button" class="ap-btn ap-reject" data-choice="reject">Reject</button>' +
+      '<button type="button" class="ap-btn ap-approve" data-choice="approve" aria-pressed="false">' + ICON_OK + 'Approve</button>' +
+      '<button type="button" class="ap-btn ap-reject" data-choice="reject" aria-pressed="false">' + ICON_NO + 'Reject</button>' +
     '</div>' +
     '<p class="ap-status" role="status" aria-live="polite"></p>';
   col.appendChild(box);
 });
 
-function showChoice(card, choice, iso, saved) {
-  card.querySelectorAll(".ap-btn").forEach(b => b.classList.toggle("ap-chosen", b.dataset.choice === choice));
+// Chosen look: aria-pressed on the chosen button (stays after the finger lifts).
+function markChoice(card, choice) {
+  card.querySelectorAll(".ap-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.choice === choice)));
+}
+// state: "sending" (shown at once on tap) or "saved" (after the send finished).
+function showChoice(card, choice, iso, state) {
+  markChoice(card, choice);
   const st = card.querySelector(".ap-status");
   st.classList.remove("ap-err");
-  st.innerHTML = (saved ? (choice === "approve" ? "Saved: Approved ✓" : "Saved: Rejected") : "Sent: " + (choice === "approve" ? "Approved" : "Rejected")) +
-    ' <span class="ap-t">· ' + apEsc(fmtTime(iso)) + '</span>';
+  const word = choice === "approve" ? "Approved ✓" : "Rejected";
+  st.innerHTML = state === "sending"
+    ? word + ' <span class="ap-t">· sending your answer</span>'
+    : "Saved: " + word + ' <span class="ap-t">· ' + apEsc(fmtTime(iso)) + '</span>';
 }
 function showError(card, msg) {
   const st = card.querySelector(".ap-status");
   st.classList.add("ap-err");
   st.textContent = msg;
+}
+// One thin line at the top of the page while any answer is being sent.
+const apBar = document.createElement("div");
+apBar.className = "ap-bar";
+apBar.setAttribute("aria-hidden", "true");
+document.body.appendChild(apBar);
+let apSending = 0;
+function setSending(delta) {
+  apSending = Math.max(0, apSending + delta);
+  apBar.classList.toggle("ap-on", apSending > 0);
 }
 
 // Restore previous choices after reload.
@@ -450,7 +566,7 @@ const savedChoices = loadSaved();
 document.querySelectorAll(".post[data-post]").forEach(card => {
   const s = savedChoices[card.dataset.post];
   if (s && s.choice) {
-    showChoice(card, s.choice, s.time, true);
+    showChoice(card, s.choice, s.time, "saved");
     if (s.reason) card.querySelector(".ap-textarea").value = s.reason;
   }
 });
@@ -458,6 +574,8 @@ document.querySelectorAll(".post[data-post]").forEach(card => {
 document.querySelectorAll(".post .ap-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     const card = btn.closest(".post");
+    // A second tap while this post's answer is still sending does nothing.
+    if (card.dataset.busy) return;
     const post = Number(card.dataset.post);
     const choice = btn.dataset.choice;
     const reason = card.querySelector(".ap-textarea").value;
@@ -479,22 +597,37 @@ document.querySelectorAll(".post .ap-btn").forEach(btn => {
       showError(card, "Not saved, check internet and tap again");
       return;
     }
-    fetch(BACKEND_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ name: name, post: post, choice: choice, reason: reason })
-    }).then(() => {
-      const time = new Date().toISOString();
-      showChoice(card, choice, time, true);
-      const data = loadSaved();
-      data[post] = { choice: choice, time: time, reason: reason, name: name };
-      saveSaved(data);
-    }).catch(() => {
-      showError(card, "Not saved, check internet and tap again");
-    });
+    // Result first: the chosen look and the answer show at once, the send runs after the paint.
+    card.dataset.busy = "1";
+    showChoice(card, choice, null, "sending");
+    setSending(1);
+    requestAnimationFrame(() => setTimeout(() => {
+      fetch(BACKEND_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ name: name, post: post, choice: choice, reason: reason })
+      }).then(() => {
+        const time = new Date().toISOString();
+        showChoice(card, choice, time, "saved");
+        const data = loadSaved();
+        data[post] = { choice: choice, time: time, reason: reason, name: name };
+        saveSaved(data);
+      }).catch(() => {
+        // Put the last saved answer back, then say what went wrong.
+        const prev = loadSaved()[post];
+        markChoice(card, prev && prev.choice);
+        showError(card, "Not saved, check internet and tap again");
+      }).finally(() => {
+        delete card.dataset.busy;
+        setSending(-1);
+      });
+    }, 0));
   });
 });
+
+// iOS Safari: make :active (the pressed look) fire on touch.
+document.addEventListener("touchstart", () => {}, { passive: true });
 </script>
 </body>
 </html>
